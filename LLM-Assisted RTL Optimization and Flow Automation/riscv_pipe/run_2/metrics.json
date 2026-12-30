@@ -1,0 +1,9 @@
+{
+  "cells": 8006,
+  "flipflops": 1569,
+  "area_um2": 81847.248,
+  "worst_slack_ns": 1.2697,
+  "delay_ns": 8.7303,
+  "equivalence": "not checked",
+  "build": "C:\\Users\\ADITYA\\Desktop\\PROJECT\\ai agent\\rtl_optimizer_sv_update\\build\\run_rx7zej8_"
+}

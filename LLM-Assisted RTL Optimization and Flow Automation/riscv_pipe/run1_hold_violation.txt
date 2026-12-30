@@ -1,0 +1,67 @@
+== Lint (Verilator) ==
+  %Warning-EOFNEWLINE: riscv_pipe/rtl/rv32i_hazard_unit.sv:73:30: Missing newline at end of file (POSIX 3.206).
+  %Warning-EOFNEWLINE: riscv_pipe/rtl/rv32i_pipe_top.sv:290:27: Missing newline at end of file (POSIX 3.206).
+
+== RTL simulation (Verilator) ==
+Programs: 102, instructions checked: 23639
+Load-use stalls: 144, taken branches/jumps: 1660, misaligned: 163, illegal: 509
+TEST PASSED
+- riscv_pipe/tb/rv32i_pipe_top_tb_selfcheck.sv:588: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 278us; walltime 0.029 s; speed 9.496 ms/s
+- Verilator: cpu 0.029 s on 1 threads; allocated 4 MB
+
+== SKY130 synthesis ==
+
+== Gate-level simulation (Verilator) ==
+Programs: 102, instructions checked: 23639
+Load-use stalls: 144, taken branches/jumps: 1660, misaligned: 163, illegal: 509
+TEST PASSED
+- riscv_pipe/tb/rv32i_pipe_top_tb_selfcheck.sv:588: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 278us; walltime 0.301 s; speed 925.736 us/s
+- Verilator: cpu 0.301 s on 1 threads; allocated 5 MB
+
+== Timing analysis ==
+Warning 441: sta.tcl line 1, set_input_delay relative to a clock defined on the same port/pin not allowed.
+Startpoint: _12153_ (rising edge-triggered flip-flop clocked by c0)
+Endpoint: _10960_ (rising edge-triggered flip-flop clocked by c0)
+Path Group: c0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock c0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _12153_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   4.7328    4.7328 ^ _12153_/Q (sky130_fd_sc_hd__dfxtp_1)
+   5.1576    9.8904 v _10494_/Y (sky130_fd_sc_hd__clkinv_1)
+   8.2716   18.1620 ^ _05765_/Y (sky130_fd_sc_hd__nor2_1)
+   0.2830   18.4450 v _08778_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.2620   18.7071 ^ _08779_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.0578   18.7649 v _08780_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.3178   19.0826 ^ _08782_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.1173   19.1999 v _08809_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.1844   19.3843 ^ _08810_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0657   19.4500 v _08811_/Y (sky130_fd_sc_hd__nor3_1)
+   0.3286   19.7786 ^ _08812_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.0000   19.7786 ^ _10960_/D (sky130_fd_sc_hd__edfxtp_1)
+            19.7786   data arrival time
+
+  10.0000   10.0000   clock c0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 ^ _10960_/CLK (sky130_fd_sc_hd__edfxtp_1)
+  -0.1824    9.8176   library setup time
+             9.8176   data required time
+-------------------------------------------------------------
+             9.8176   data required time
+           -19.7786   data arrival time
+-------------------------------------------------------------
+            -9.9611   slack (VIOLATED)
+
+
+worst slack max -9.9611
+
+PASS - cells 7107, area 76618.4832 um2, delay 19.9611 ns, equivalence not checked
+Outputs: C:\Users\ADITYA\Desktop\PROJECT\ai agent\rtl_optimizer_sv_update\build\run_9z57hzf8

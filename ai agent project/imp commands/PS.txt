@@ -1,0 +1,9 @@
+NOTE:
+1) invoke_ai.py uses your original design as the --gold reference for every Gemini suggestion, and ignores any --gold you type.
+2) setting api key as environment variable: setx GEMINI_API_KEY "your-key"
+3) It changes the RTL code, but only in a copy. Gemini rewrites Verilog, and original files stay as they are.
+
+In each round, Gemini suggests new code, and the script checks that it behaves exactly the same and then measures it. It keeps the code only if it's better on your goal:
+
+--goal delay (the default) aims for a shorter critical path.
+--goal area aims for less SKY130 cell area.

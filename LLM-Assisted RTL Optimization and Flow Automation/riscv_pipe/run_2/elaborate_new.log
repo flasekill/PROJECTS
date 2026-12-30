@@ -1,0 +1,481 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+238 (git sha1 ca6fc34ae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `./build/run_rx7zej8_/elaborate_new.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    rv32i_pipe_top
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$472'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$462'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$441'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$436'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$422'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$412'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$401'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$378'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$353'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$319'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$246'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$231'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$206'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$97'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$22'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$10'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$5'.
+Cleaned up 17 empty switches.
+<suppressed ~146 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $472 in module rv32i_pipe_top.
+Marked 1 switch rules as full_case in process $462 in module rv32i_pipe_top.
+Marked 1 switch rules as full_case in process $441 in module rv32i_pipe_top.
+Removed 1 dead cases from process $436 in module rv32i_pipe_top.
+Marked 1 switch rules as full_case in process $436 in module rv32i_pipe_top.
+Marked 5 switch rules as full_case in process $422 in module rv32i_pipe_top.
+Marked 1 switch rules as full_case in process $412 in module rv32i_pipe_top.
+Marked 1 switch rules as full_case in process $401 in module rv32i_pipe_top.
+Marked 1 switch rules as full_case in process $378 in module rv32i_pipe_top.
+Marked 3 switch rules as full_case in process $319 in module rv32i_pipe_top.
+Marked 7 switch rules as full_case in process $246 in module rv32i_pipe_top.
+Marked 1 switch rules as full_case in process $231 in module rv32i_pipe_top.
+Marked 7 switch rules as full_case in process $206 in module rv32i_pipe_top.
+Marked 1 switch rules as full_case in process $103 in module rv32i_pipe_top.
+Marked 1 switch rules as full_case in process $97 in module rv32i_pipe_top.
+Removed 2 dead cases from process $22 in module rv32i_pipe_top.
+Marked 27 switch rules as full_case in process $22 in module rv32i_pipe_top.
+Marked 2 switch rules as full_case in process $10 in module rv32i_pipe_top.
+Marked 2 switch rules as full_case in process $5 in module rv32i_pipe_top.
+Removed a total of 3 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 16 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~73 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\rv32i_pipe_top.$472'.
+     1/1: $wb_data$473
+Creating decoders for process `\rv32i_pipe_top.$462'.
+     1/3: $mem_wb_q$471 [107]
+     2/3: $mem_wb_q$471 [106:4]
+     3/3: $mem_wb_q$471 [3:0]
+Creating decoders for process `\rv32i_pipe_top.$441'.
+     1/1: $u_lsu.load_data$444
+Creating decoders for process `\rv32i_pipe_top.$436'.
+     1/1: $u_lsu.byte_val$437
+Creating decoders for process `\rv32i_pipe_top.$422'.
+     1/16: $u_lsu.dmem_wdata$428 [31:16]
+     2/16: $u_lsu.dmem_wdata$428 [15:0]
+     3/16: $u_lsu.dmem_wstrb$427 [1:0]
+     4/16: $u_lsu.dmem_wstrb$427 [3:2]
+     5/16: $u_lsu.dmem_wdata$426 [31:24]
+     6/16: $u_lsu.dmem_wdata$426 [23:16]
+     7/16: $u_lsu.dmem_wstrb$425 [2]
+     8/16: $u_lsu.dmem_wdata$426 [15:8]
+     9/16: $u_lsu.dmem_wstrb$425 [1]
+    10/16: $u_lsu.dmem_wdata$426 [7:0]
+    11/16: $u_lsu.dmem_wstrb$425 [0]
+    12/16: $u_lsu.dmem_wstrb$425 [3]
+    13/16: $u_lsu.dmem_wdata$430
+    14/16: $u_lsu.dmem_wstrb$429
+    15/16: $u_lsu.dmem_wdata$432
+    16/16: $u_lsu.dmem_wstrb$431
+Creating decoders for process `\rv32i_pipe_top.$412'.
+     1/1: $u_lsu.size_misaligned$414
+Creating decoders for process `\rv32i_pipe_top.$401'.
+     1/3: $ex_mem_q$409 [112]
+     2/3: $ex_mem_q$409 [111:6]
+     3/3: $ex_mem_q$409 [5:0]
+Creating decoders for process `\rv32i_pipe_top.$378'.
+     1/1: $u_branch_unit.branch_taken$382
+Creating decoders for process `\rv32i_pipe_top.$353'.
+     1/1: $u_alu.result$360
+Creating decoders for process `\rv32i_pipe_top.$319'.
+     1/2: $rs2_fwd$321
+     2/2: $rs1_fwd$320
+Creating decoders for process `\rv32i_pipe_top.$246'.
+     1/8: $u_hazard_unit.fwd_b_sel[1]$264
+     2/8: $u_hazard_unit.fwd_b_sel$265 [1]
+     3/8: $u_hazard_unit.fwd_b_sel$265 [0]
+     4/8: $u_hazard_unit.fwd_b_sel$266
+     5/8: $u_hazard_unit.fwd_a_sel[1]$254
+     6/8: $u_hazard_unit.fwd_a_sel$255 [1]
+     7/8: $u_hazard_unit.fwd_a_sel$255 [0]
+     8/8: $u_hazard_unit.fwd_a_sel$256
+Creating decoders for process `\rv32i_pipe_top.$231'.
+     1/3: $id_ex_q$235 [202]
+     2/3: $id_ex_q$235 [201:27]
+     3/3: $id_ex_q$235 [26:0]
+Creating decoders for process `\rv32i_pipe_top.$206'.
+     1/4: $u_regfile.rs2_data$219
+     2/4: $u_regfile.rs2_data$220
+     3/4: $u_regfile.rs1_data$212
+     4/4: $u_regfile.rs1_data$213
+Creating decoders for process `\rv32i_pipe_top.$103'.
+     1/33: $203
+     2/33: $198
+     3/33: $195
+     4/33: $192
+     5/33: $189
+     6/33: $186
+     7/33: $183
+     8/33: $180
+     9/33: $177
+    10/33: $174
+    11/33: $171
+    12/33: $168
+    13/33: $165
+    14/33: $162
+    15/33: $159
+    16/33: $156
+    17/33: $153
+    18/33: $150
+    19/33: $147
+    20/33: $144
+    21/33: $141
+    22/33: $138
+    23/33: $135
+    24/33: $132
+    25/33: $129
+    26/33: $126
+    27/33: $123
+    28/33: $120
+    29/33: $117
+    30/33: $114
+    31/33: $111
+    32/33: $108
+    33/33: $105
+Creating decoders for process `\rv32i_pipe_top.$97'.
+     1/1: $u_imm_gen.imm$98
+Creating decoders for process `\rv32i_pipe_top.$22'.
+     1/86: $u_decoder.ctrl$93 [2:1]
+     2/86: $u_decoder.ctrl[1:0]$91 [0]
+     3/86: $u_decoder.ctrl[2:0]$92 [2]
+     4/86: $u_decoder.ctrl[2:0]$92 [1:0]
+     5/86: $u_decoder.ctrl[0]$88
+     6/86: $u_decoder.ctrl$93 [5]
+     7/86: $u_decoder.ctrl[26:23]$83 [2]
+     8/86: $u_decoder.ctrl[26:23]$83 [3]
+     9/86: $u_decoder.ctrl[26:23]$83 [0]
+    10/86: $u_decoder.ctrl[26:23]$83 [1]
+    11/86: $u_decoder.ctrl[5:3]$82
+    12/86: $u_decoder.ctrl[0]$81
+    13/86: $u_decoder.ctrl[26:23]$86
+    14/86: $u_decoder.ctrl[5:3]$85
+    15/86: $u_decoder.ctrl$93 [4]
+    16/86: $u_decoder.ctrl[23]$57
+    17/86: $u_decoder.ctrl[20]$56
+    18/86: $u_decoder.ctrl[18]$55
+    19/86: $u_decoder.ctrl[5:4]$54
+    20/86: $u_decoder.ctrl[0]$53
+    21/86: $u_decoder.ctrl[26:25]$58
+    22/86: $u_decoder.ctrl[23]$63
+    23/86: $u_decoder.ctrl[26:25]$64 [0]
+    24/86: $u_decoder.ctrl[20]$62
+    25/86: $u_decoder.ctrl[18]$61
+    26/86: $u_decoder.ctrl[5:4]$60
+    27/86: $u_decoder.ctrl[0]$59
+    28/86: $u_decoder.ctrl[23]$50
+    29/86: $u_decoder.ctrl[20]$49
+    30/86: $u_decoder.ctrl[18]$48
+    31/86: $u_decoder.ctrl[5:4]$47
+    32/86: $u_decoder.ctrl[0]$46
+    33/86: $u_decoder.ctrl[26:25]$64 [1]
+    34/86: $u_decoder.ctrl[26:23]$69 [0]
+    35/86: $u_decoder.ctrl[26:23]$69 [1]
+    36/86: $u_decoder.ctrl[26:23]$69 [2]
+    37/86: $u_decoder.ctrl[20]$68
+    38/86: $u_decoder.ctrl[18]$67
+    39/86: $u_decoder.ctrl[5:4]$66
+    40/86: $u_decoder.ctrl[0]$65
+    41/86: $u_decoder.ctrl$93 [10:9]
+    42/86: $u_decoder.ctrl$93 [8:7]
+    43/86: $u_decoder.ctrl[10:9]$42 [0]
+    44/86: $u_decoder.ctrl[18]$43
+    45/86: $u_decoder.ctrl[21]$44
+    46/86: $u_decoder.ctrl[6]$41
+    47/86: $u_decoder.ctrl[4:3]$40
+    48/86: $u_decoder.ctrl[0]$39
+    49/86: $u_decoder.ctrl[26:23]$69 [3]
+    50/86: $u_decoder.ctrl$93 [6]
+    51/86: $u_decoder.ctrl[10:7]$35 [0]
+    52/86: $u_decoder.ctrl[10:7]$35 [1]
+    53/86: $u_decoder.ctrl[10:7]$35 [3]
+    54/86: $u_decoder.ctrl[18]$37
+    55/86: $u_decoder.ctrl[16]$36
+    56/86: $u_decoder.ctrl[20]$38
+    57/86: $u_decoder.ctrl[5:4]$34
+    58/86: $u_decoder.ctrl[0]$33
+    59/86: $u_decoder.ctrl$93 [21]
+    60/86: $u_decoder.ctrl$93 [15:13]
+    61/86: $u_decoder.ctrl$93 [0]
+    62/86: $u_decoder.ctrl[15:13]$31 [0]
+    63/86: $u_decoder.ctrl[15:13]$31 [1]
+    64/86: $u_decoder.ctrl[21:18]$32
+    65/86: $u_decoder.ctrl[4:3]$30
+    66/86: $u_decoder.ctrl[0]$29
+    67/86: $u_decoder.ctrl$93 [16]
+    68/86: $u_decoder.ctrl$93 [12]
+    69/86: $u_decoder.ctrl[15:13]$31 [2]
+    70/86: $u_decoder.ctrl[1:0]$91 [1]
+    71/86: $u_decoder.ctrl[18:17]$27
+    72/86: $u_decoder.ctrl[12]$26
+    73/86: $u_decoder.ctrl[5:4]$25
+    74/86: $u_decoder.ctrl[0]$24
+    75/86: $u_decoder.ctrl$93 [20]
+    76/86: $u_decoder.ctrl$93 [19]
+    77/86: $u_decoder.ctrl[0]$84
+    78/86: $u_decoder.ctrl$93 [11]
+    79/86: $u_decoder.ctrl$93 [3]
+    80/86: $u_decoder.ctrl$93 [22]
+    81/86: $u_decoder.ctrl$93 [17]
+    82/86: $u_decoder.ctrl[10:7]$35 [2]
+    83/86: $u_decoder.ctrl$93 [18]
+    84/86: $u_decoder.ctrl$93 [26:23]
+    85/86: $u_decoder.ctrl[10:9]$42 [1]
+    86/86: $u_decoder.ctrl[20]$28
+Creating decoders for process `\rv32i_pipe_top.$10'.
+     1/4: $if_id_q$15 [96]
+     2/4: $if_id_q$15 [95:32]
+     3/4: $if_id_q$14
+     4/4: $if_id_q$15 [31:0]
+Creating decoders for process `\rv32i_pipe_top.$5'.
+     1/2: $pc_q$8
+     2/2: $pc_q$9
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$472'.
+Removing empty process `rv32i_pipe_top.$472'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$462'.
+Removing empty process `rv32i_pipe_top.$462'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$441'.
+Removing empty process `rv32i_pipe_top.$441'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$436'.
+Removing empty process `rv32i_pipe_top.$436'.
+Found and cleaned up 7 empty switches in `\rv32i_pipe_top.$422'.
+Removing empty process `rv32i_pipe_top.$422'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$412'.
+Removing empty process `rv32i_pipe_top.$412'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$401'.
+Removing empty process `rv32i_pipe_top.$401'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$378'.
+Removing empty process `rv32i_pipe_top.$378'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$353'.
+Removing empty process `rv32i_pipe_top.$353'.
+Found and cleaned up 3 empty switches in `\rv32i_pipe_top.$319'.
+Removing empty process `rv32i_pipe_top.$319'.
+Found and cleaned up 11 empty switches in `\rv32i_pipe_top.$246'.
+Removing empty process `rv32i_pipe_top.$246'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$231'.
+Removing empty process `rv32i_pipe_top.$231'.
+Found and cleaned up 7 empty switches in `\rv32i_pipe_top.$206'.
+Removing empty process `rv32i_pipe_top.$206'.
+Found and cleaned up 2 empty switches in `\rv32i_pipe_top.$103'.
+Removing empty process `rv32i_pipe_top.$103'.
+Found and cleaned up 1 empty switch in `\rv32i_pipe_top.$97'.
+Removing empty process `rv32i_pipe_top.$97'.
+Found and cleaned up 27 empty switches in `\rv32i_pipe_top.$22'.
+Removing empty process `rv32i_pipe_top.$22'.
+Found and cleaned up 3 empty switches in `\rv32i_pipe_top.$10'.
+Removing empty process `rv32i_pipe_top.$10'.
+Found and cleaned up 3 empty switches in `\rv32i_pipe_top.$5'.
+Removing empty process `rv32i_pipe_top.$5'.
+Cleaned up 73 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rv32i_pipe_top.
+<suppressed ~130 debug messages>
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \rv32i_pipe_top
+
+2.2. Analyzing design hierarchy..
+Top module:  \rv32i_pipe_top
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rv32i_pipe_top.
+
+4. Executing FLATTEN pass (flatten design).
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 528 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 0.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 1.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 2.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 3.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 4.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 5.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 6.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 7.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 8.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 9.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 10.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 11.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 12.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 13.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 14.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 15.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 16.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 17.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 18.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 19.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 20.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 21.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 22.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 23.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 24.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 25.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 26.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 27.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 28.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 29.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 30.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 31.
+  Analyzing rv32i_pipe_top.u_regfile.regs write port 32.
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\u_regfile.regs'[0] in module `\rv32i_pipe_top':
+    no output FF found.
+Checking read port `\u_regfile.regs'[1] in module `\rv32i_pipe_top':
+    no output FF found.
+Checking read port address `\u_regfile.regs'[0] in module `\rv32i_pipe_top':
+    no address FF found.
+Checking read port address `\u_regfile.regs'[1] in module `\rv32i_pipe_top':
+    no address FF found.
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rv32i_pipe_top..
+Removed 39 unused cells and 380 unused wires.
+<suppressed ~171 debug messages>
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory rv32i_pipe_top.u_regfile.regs by address:
+Consolidating write ports of memory rv32i_pipe_top.u_regfile.regs by address:
+  Merging ports 0, 1 (address 0).
+  Merging ports 0, 2 (address 0).
+  Merging ports 0, 3 (address 0).
+  Merging ports 0, 4 (address 0).
+  Merging ports 0, 5 (address 0).
+  Merging ports 0, 6 (address 0).
+  Merging ports 0, 7 (address 0).
+  Merging ports 0, 8 (address 0).
+  Merging ports 0, 9 (address 0).
+  Merging ports 0, 10 (address 0).
+  Merging ports 0, 11 (address 0).
+  Merging ports 0, 12 (address 0).
+  Merging ports 0, 13 (address 0).
+  Merging ports 0, 14 (address 0).
+  Merging ports 0, 15 (address 0).
+  Merging ports 0, 16 (address 0).
+  Merging ports 0, 17 (address 0).
+  Merging ports 0, 18 (address 0).
+  Merging ports 0, 19 (address 0).
+  Merging ports 0, 20 (address 0).
+  Merging ports 0, 21 (address 0).
+  Merging ports 0, 22 (address 0).
+  Merging ports 0, 23 (address 0).
+  Merging ports 0, 24 (address 0).
+  Merging ports 0, 25 (address 0).
+  Merging ports 0, 26 (address 0).
+  Merging ports 0, 27 (address 0).
+  Merging ports 0, 28 (address 0).
+  Merging ports 0, 29 (address 0).
+  Merging ports 0, 30 (address 0).
+  Merging ports 0, 31 (address 0).
+Consolidating write ports of memory rv32i_pipe_top.u_regfile.regs by address:
+Consolidating write ports of memory rv32i_pipe_top.u_regfile.regs using sat-based resource sharing:
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rv32i_pipe_top..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \u_regfile.regs in module \rv32i_pipe_top:
+  created 32 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 62 $mux cells.
+  write interface: 2048 write mux blocks.
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rv32i_pipe_top..
+Removed 0 unused cells and 96 unused wires.
+<suppressed ~1 debug messages>
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \rv32i_pipe_top
+
+7.2. Analyzing design hierarchy..
+Top module:  \rv32i_pipe_top
+Removed 0 unused modules.
+
+8. Executing RTLIL backend.
+Output filename: ./build/run_rx7zej8_/new.il
+
+9. Executing JSON backend.
+
+End of script. Logfile hash: ac29beece4
+Yosys 0.71+238 (git sha1 ca6fc34ae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 3% 4x proc_clean (0 sec), 3% 3x opt_clean (0 sec), ...

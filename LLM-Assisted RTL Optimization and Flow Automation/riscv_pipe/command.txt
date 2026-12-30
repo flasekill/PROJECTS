@@ -1,0 +1,4 @@
+py everything.py `
+  -d riscv_pipe/rtl/rv32i_pkg.sv riscv_pipe/rtl/rv32i_alu.sv riscv_pipe/rtl/rv32i_branch_unit.sv riscv_pipe/rtl/rv32i_decoder.sv riscv_pipe/rtl/rv32i_hazard_unit.sv riscv_pipe/rtl/rv32i_imm_gen.sv riscv_pipe/rtl/rv32i_lsu.sv riscv_pipe/rtl/rv32i_regfile.sv riscv_pipe/rtl/rv32i_pipe_top.sv `
+  -t riscv_pipe/tb/rv32i_pipe_top_tb_selfcheck.sv `
+  --top rv32i_pipe_top

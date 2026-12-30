@@ -1,0 +1,4 @@
+PS C:\Users\ADITYA\Desktop\PROJECT\ai agent\rtl_optimizer_sv_update> py invoke_ai.py `
+>>   -d max8/max8.sv `
+>>   -t max8/max8_tb_selfcheck.sv `
+>>   --top max8

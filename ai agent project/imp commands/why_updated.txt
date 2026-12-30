@@ -1,0 +1,4 @@
+Setup and compile->	Missing, empty or UTF-16/BOM files, duplicate files, testbench that  `includes the design, multiple design files, implicit-wire warnings
+Simulation->	Endless loops, runaway printing, $stop, printed failures, no TEST PASSED line, X/Z outputs (in the new testbench
+Synthesis->	Latches, multiple drivers, undriven wires, combinational loops, missing outputs, unsafe top-module names
+After synthesis->	The testbench runs again on the netlist to catch simulation/synthesis mismatches

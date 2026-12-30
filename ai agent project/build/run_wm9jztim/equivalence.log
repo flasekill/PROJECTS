@@ -1,0 +1,74 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+238 (git sha1 ca6fc34ae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `./build/run_wm9jztim/equivalence.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: ./build/run_wm9jztim/gold.il
+Renaming module \full_adder to \_gold_.
+
+2. Executing RTLIL frontend.
+Input filename: ./build/run_wm9jztim/new.il
+Renaming module \full_adder to \_gate_.
+
+3. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "_gold_" and gate cell "_gate_".
+
+3.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+3.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1. Analyzing design hierarchy..
+Top module:  \miter
+
+4.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\_gate_'.
+Removing unused module `\_gold_'.
+Removed 2 unused modules.
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_cin
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_a
+Imported 25 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+Import show expression: \in_a
+Import show expression: \in_b
+Import show expression: \in_cin
+Import show expression: \trigger
+Import show expression: \gate_sum
+Import show expression: \gold_sum
+Import show expression: \gate_cout
+Import show expression: \gold_cout
+
+Solving problem with 399 variables and 1036 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: c3350c008e
+Yosys 0.71+238 (git sha1 ca6fc34ae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 12% 4x read_rtlil (0 sec), 12% 2x rename (0 sec), ...

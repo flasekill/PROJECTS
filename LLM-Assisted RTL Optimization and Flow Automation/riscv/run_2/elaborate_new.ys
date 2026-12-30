@@ -1,0 +1,10 @@
+read_slang --ignore-assertions --top rv32i_single_cycle_top -I./riscv/rtl ./riscv/rtl/rv32i_pkg.sv ./riscv/rtl/rv32i_alu.sv ./riscv/rtl/rv32i_branch_unit.sv ./riscv/rtl/rv32i_decoder.sv ./riscv/rtl/rv32i_imm_gen.sv ./riscv/rtl/rv32i_lsu.sv ./riscv/rtl/rv32i_regfile.sv ./riscv/rtl/rv32i_single_cycle_top.sv
+hierarchy -check -top rv32i_single_cycle_top
+proc
+flatten
+memory
+opt_clean
+hierarchy -top rv32i_single_cycle_top
+delete t:$scopeinfo
+write_rtlil ./build/run_ru9fn_n7/new.il
+write_json ./build/run_ru9fn_n7/new.json

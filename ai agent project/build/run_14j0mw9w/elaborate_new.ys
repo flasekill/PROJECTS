@@ -1,0 +1,9 @@
+hierarchy -check -top full_adder
+proc
+flatten
+memory
+opt_clean
+hierarchy -top full_adder
+delete t:$scopeinfo
+write_rtlil ./build/run_14j0mw9w/new.il
+write_json ./build/run_14j0mw9w/new.json

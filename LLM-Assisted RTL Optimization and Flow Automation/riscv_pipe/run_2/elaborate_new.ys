@@ -1,0 +1,10 @@
+read_slang --ignore-assertions --top rv32i_pipe_top -I./riscv_pipe/rtl ./riscv_pipe/rtl/rv32i_pkg.sv ./riscv_pipe/rtl/rv32i_alu.sv ./riscv_pipe/rtl/rv32i_branch_unit.sv ./riscv_pipe/rtl/rv32i_decoder.sv ./riscv_pipe/rtl/rv32i_hazard_unit.sv ./riscv_pipe/rtl/rv32i_imm_gen.sv ./riscv_pipe/rtl/rv32i_lsu.sv ./riscv_pipe/rtl/rv32i_regfile.sv ./riscv_pipe/rtl/rv32i_pipe_top.sv
+hierarchy -check -top rv32i_pipe_top
+proc
+flatten
+memory
+opt_clean
+hierarchy -top rv32i_pipe_top
+delete t:$scopeinfo
+write_rtlil ./build/run_rx7zej8_/new.il
+write_json ./build/run_rx7zej8_/new.json

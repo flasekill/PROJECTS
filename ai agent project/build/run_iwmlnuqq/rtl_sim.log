@@ -1,0 +1,11 @@
+VCD info: dumpfile full_adder.vcd opened for output.
+Time  a b cin | cout sum
+   0  0 0  0  |  0    0
+10000  0 0  1  |  0    1
+20000  0 1  0  |  0    1
+30000  0 1  1  |  1    0
+40000  1 0  0  |  0    1
+50000  1 0  1  |  1    0
+60000  1 1  0  |  1    0
+70000  1 1  1  |  1    1
+./adder_tb_selfcheck.v:34: $finish called at 80000 (1ps)

@@ -1,0 +1,63 @@
+PS C:\Users\ADITYA\Desktop\PROJECT\ai agent\rtl_optimizer_sv_update> py everything.py `
+>>   -d rtl/rv32i_pkg.sv rtl/rv32i_alu.sv rtl/rv32i_branch_unit.sv rtl/rv32i_decoder.sv rtl/rv32i_imm_gen.sv rtl/rv32i_lsu.sv rtl/rv32i_regfile.sv rtl/rv32i_single_cycle_top.sv `
+>>   -t tb/rv32i_single_cycle_top_tb_selfcheck.sv `
+>>   --top rv32i_single_cycle_top `
+>>   --no-gls
+
+== Lint (Verilator) ==
+No lint warnings.
+
+== RTL simulation (Verilator) ==
+TEST PASSED
+- tb/rv32i_single_cycle_top_tb_selfcheck.sv:307: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 207us; walltime 0.041 s; speed 5.078 ms/s
+- Verilator: cpu 0.041 s on 1 threads; allocated 5 MB
+
+== SKY130 synthesis ==
+
+== Timing analysis ==
+... 21 earlier lines omitted ...
+   0.3912    9.2278 v _4601_/X (sky130_fd_sc_hd__maj3_1)
+   0.4033    9.6311 v _4603_/X (sky130_fd_sc_hd__maj3_1)
+   0.2637    9.8948 ^ _4607_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.1969   10.0917 v _4610_/Y (sky130_fd_sc_hd__o311ai_0)
+   0.3521   10.4438 ^ _4613_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.1437   10.5874 v _4616_/Y (sky130_fd_sc_hd__o311ai_0)
+   0.2449   10.8323 ^ _4620_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.1836   11.0159 ^ _4621_/X (sky130_fd_sc_hd__o21a_1)
+   0.0958   11.1117 v _4623_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.3221   11.4337 ^ _4626_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.1743   11.6080 v _4630_/Y (sky130_fd_sc_hd__o311ai_0)
+   0.2259   11.8340 ^ _4632_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.1693   12.0032 ^ _4636_/X (sky130_fd_sc_hd__a211o_1)
+   0.0968   12.1000 v _4640_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.3281   12.4281 ^ _4644_/Y (sky130_fd_sc_hd__o311ai_0)
+   0.1609   12.5890 v _4647_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.1998   12.7889 ^ _4765_/Y (sky130_fd_sc_hd__nor3_1)
+   0.1562   12.9451 v _4766_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.6308   13.5759 ^ _4774_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.1419   13.7178 v _4775_/Y (sky130_fd_sc_hd__nand2_1)
+   1.4458   15.1636 ^ _4782_/Y (sky130_fd_sc_hd__a311oi_1)
+   1.2732   16.4368 v _5668_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.3653   16.8021 ^ _6420_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0000   16.8021 ^ _8784_/D (sky130_fd_sc_hd__edfxtp_1)
+            16.8021   data arrival time
+
+  10.0000   10.0000   clock c0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 ^ _8784_/CLK (sky130_fd_sc_hd__edfxtp_1)
+  -0.1784    9.8216   library setup time
+             9.8216   data required time
+-------------------------------------------------------------
+             9.8216   data required time
+           -16.8021   data arrival time
+-------------------------------------------------------------
+            -6.9805   slack (VIOLATED)
+
+
+worst slack max -6.9805
+
+PASS - cells 5033, area 61346.336 um2, delay 16.9805 ns, equivalence not checked
+Outputs: C:\Users\ADITYA\Desktop\PROJECT\ai agent\rtl_optimizer_sv_update\build\run_tmm9iete

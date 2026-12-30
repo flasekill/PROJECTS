@@ -1,0 +1,9 @@
+hierarchy -check -top full_adder
+proc
+flatten
+memory
+opt_clean
+hierarchy -top full_adder
+delete t:$scopeinfo
+write_rtlil ./build/run_qn6tjmgr/new.il
+write_json ./build/run_qn6tjmgr/new.json

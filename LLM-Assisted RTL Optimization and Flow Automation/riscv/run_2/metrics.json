@@ -1,0 +1,9 @@
+{
+  "cells": 5724,
+  "flipflops": 1056,
+  "area_um2": 65612.928,
+  "worst_slack_ns": 0.7966,
+  "delay_ns": 9.2034,
+  "equivalence": "not checked",
+  "build": "C:\\Users\\ADITYA\\Desktop\\PROJECT\\ai agent\\rtl_optimizer_sv_update\\build\\run_ru9fn_n7"
+}

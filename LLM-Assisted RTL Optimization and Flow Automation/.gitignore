@@ -1,0 +1,9 @@
+# Build outputs: every run copies ~15 MB of SKY130 library files into build/
+build/
+
+# Python
+__pycache__/
+
+# Never commit API keys
+.env
+

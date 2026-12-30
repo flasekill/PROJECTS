@@ -1,0 +1,5 @@
+read_liberty -ignore_miss_func -ignore_miss_dir ./build/run_vmtr5no8/cells.lib
+read_verilog ./build/run_vmtr5no8/netlist.v
+hierarchy -top full_adder
+delete full_adder
+write_verilog -noattr ./build/run_vmtr5no8/cell_models.v
