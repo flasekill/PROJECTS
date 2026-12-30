@@ -1,0 +1,20 @@
+# rv32i_branch_unit
+py everything.py -d riscv_pipe/rtl/rv32i_pkg.sv riscv_pipe/rtl/rv32i_branch_unit.sv -t riscv_pipe/tb/rv32i_branch_unit_tb_selfcheck.sv --top rv32i_branch_unit
+
+# rv32i_decoder
+py everything.py -d riscv_pipe/rtl/rv32i_pkg.sv riscv_pipe/rtl/rv32i_decoder.sv -t riscv_pipe/tb/rv32i_decoder_tb_selfcheck.sv --top rv32i_decoder
+
+# rv32i_hazard_unit
+py everything.py -d riscv_pipe/rtl/rv32i_pkg.sv riscv_pipe/rtl/rv32i_hazard_unit.sv -t riscv_pipe/tb/rv32i_hazard_unit_tb_selfcheck.sv --top rv32i_hazard_unit
+
+# rv32i_imm_gen
+py everything.py -d riscv_pipe/rtl/rv32i_pkg.sv riscv_pipe/rtl/rv32i_imm_gen.sv -t riscv_pipe/tb/rv32i_imm_gen_tb_selfcheck.sv --top rv32i_imm_gen
+
+# rv32i_lsu
+py everything.py -d riscv_pipe/rtl/rv32i_pkg.sv riscv_pipe/rtl/rv32i_lsu.sv -t riscv_pipe/tb/rv32i_lsu_tb_selfcheck.sv --top rv32i_lsu
+
+# rv32i_regfile
+py everything.py -d riscv_pipe/rtl/rv32i_pkg.sv riscv_pipe/rtl/rv32i_regfile.sv -t riscv_pipe/tb/rv32i_regfile_tb_selfcheck.sv --top rv32i_regfile
+
+# rv32i_regfile_bypass
+py everything.py -d riscv_pipe/rtl/rv32i_pkg.sv riscv_pipe/rtl/rv32i_regfile.sv -t riscv_pipe/tb/rv32i_regfile_bypass_tb_selfcheck.sv --top rv32i_regfile --no-gls

@@ -1,0 +1,105 @@
+NOTES ON rv32i_alu.sv
+=====================
+
+1. WHAT IT IS
+-------------
+The ALU (arithmetic logic unit) of an RV32I processor.
+It takes two 32-bit values and an operation code, and gives one 32-bit result.
+It is purely combinational: no clock, no reset, no stored state.
+
+Needs the package rv32i_pkg.sv (compile it first). The package defines:
+  XLEN      data width (32 for RV32I)
+  alu_op_e  list of ALU operation names
+
+
+2. PORTS
+--------
+  Name     Direction  Width     Meaning
+  op_a     input      32        first operand
+  op_b     input      32        second operand (register or immediate)
+  alu_op   input      alu_op_e  operation to perform
+  result   output     32        answer
+
+
+3. OPERATIONS
+-------------
+  alu_op      result                                   Used by (examples)
+  ALU_ADD     op_a + op_b                              ADD, ADDI, address math
+  ALU_SUB     op_a - op_b                              SUB
+  ALU_SLT     1 if op_a < op_b (signed), else 0        SLT, SLTI
+  ALU_SLTU    1 if op_a < op_b (unsigned), else 0      SLTU, SLTIU
+  ALU_XOR     op_a ^ op_b                              XOR, XORI
+  ALU_OR      op_a | op_b                              OR, ORI
+  ALU_AND     op_a & op_b                              AND, ANDI
+  ALU_SLL     shift left, fill with 0                  SLL, SLLI
+  ALU_SRL     shift right, fill with 0                 SRL, SRLI
+  ALU_SRA     shift right, fill with sign bit          SRA, SRAI
+  ALU_PASS_B  op_b unchanged                           LUI
+  other       'x (unknown), exposes bad codes in simulation
+
+
+4. SHARED ADDER / SUBTRACTOR (the main idea)
+--------------------------------------------
+ADD, SUB, SLT and SLTU all use ONE adder, which saves hardware.
+
+Rule:  A - B = A + (~B) + 1
+
+  is_sub = 1 for SUB, SLT, SLTU
+  add_b  = ~op_b if is_sub, else op_b
+  add_full = op_a + add_b + is_sub      (is_sub supplies the "+1")
+
+add_full is 33 bits:
+  bits [31:0] = add_res         (the sum or difference)
+  bit  [32]   = sub_carry_out   (the carry out)
+
+
+5. HOW COMPARISON WORKS
+-----------------------
+SLT and SLTU subtract op_b from op_a, then inspect the outcome.
+
+UNSIGNED (SLTU):
+  carry = 1 means no borrow, so op_a >= op_b
+  carry = 0 means borrow,    so op_a <  op_b
+  sltu_res = ~sub_carry_out
+
+SIGNED (SLT):
+  sub_neg (N) = top bit of the difference
+  sub_ovf (V) = 1 if the true answer does not fit in signed 32 bits.
+                Happens when op_a and op_b have different signs AND
+                the result's sign differs from op_a's sign.
+  slt_res = N ^ V     (if overflow occurred, the sign is wrong, so flip it)
+
+Examples:
+  op_a = 0xFFFFFFFF, op_b = 1
+    SLT  -> 1   (-1 < 1)
+    SLTU -> 0   (4294967295 is not < 1)
+
+  op_a = 0x80000000 (most negative), op_b = 1
+    difference = 0x7FFFFFFF, N = 0, V = 1, so SLT -> 1 (correct)
+
+The 1-bit answer is padded with 31 zeros to make the 32-bit result.
+
+
+6. SHIFTS
+---------
+  shamt = op_b[4:0]     only the low 5 bits are used (shift 0 to 31)
+
+So shifting by 33 is the same as shifting by 1.
+SRA uses $signed(op_a) >>> shamt so the sign bit is copied in.
+unsigned'(...) then converts the value back to unsigned.
+
+
+7. NOT IN THIS MODULE
+---------------------
+  - No zero flag and no branch decisions. A separate Branch Unit compares
+    registers, so the ALU is free to compute the branch target (pc + imm).
+  - Choosing what goes into op_a and op_b (register, pc, immediate) is
+    done outside the ALU.
+  - Decoding the instruction into alu_op is done outside the ALU.
+
+
+8. QUICK FLOW
+-------------
+  alu_op --> is_sub --> shared adder --> ADD/SUB result and compare flags
+  op_a, op_b -------> logic and shift operations
+  alu_op --> output multiplexer (always_comb case) --> result
