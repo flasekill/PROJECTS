@@ -1,9 +1,0 @@
-{
-  "cells": 2,
-  "flipflops": 0,
-  "area_um2": 33.7824,
-  "worst_slack_ns": 9.5769,
-  "delay_ns": 0.4231,
-  "equivalence": "proven",
-  "build": "C:\\Users\\ADITYA\\Desktop\\ai agent project\\build\\run_wm9jztim"
-}

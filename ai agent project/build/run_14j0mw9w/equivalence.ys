@@ -1,7 +1,0 @@
-read_rtlil ./build/run_14j0mw9w/gold.il
-rename full_adder _gold_
-read_rtlil ./build/run_14j0mw9w/new.il
-rename full_adder _gate_
-miter -equiv -flatten -ignore_gold_x -make_outputs _gold_ _gate_ miter
-hierarchy -top miter
-sat -verify -prove trigger 0 -enable_undef -set-def-inputs -show-ports miter

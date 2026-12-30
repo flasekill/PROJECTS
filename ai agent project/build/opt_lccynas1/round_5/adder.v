@@ -1,1 +1,0 @@
-module full_adder ( input wire a, input wire b, input wire cin, output wire sum, output wire cout ); wire c; assign c = (a & b) | (cin & (a | b)); assign cout = c; assign sum = ~((c & ~(a & b & cin)) | ~(a | b | cin)); endmodule

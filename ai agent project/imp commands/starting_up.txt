@@ -1,4 +1,0 @@
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-. C:\oss-cad-suite\environment.ps1
-cd "C:\Users\ADITYA\Desktop\ai agent project"
-python main.py

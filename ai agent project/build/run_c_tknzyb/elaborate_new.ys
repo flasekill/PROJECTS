@@ -1,9 +1,0 @@
-hierarchy -check -top full_adder
-proc
-flatten
-memory
-opt_clean
-hierarchy -top full_adder
-delete t:$scopeinfo
-write_rtlil ./build/run_c_tknzyb/new.il
-write_json ./build/run_c_tknzyb/new.json

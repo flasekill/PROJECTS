@@ -1,5 +1,0 @@
-hierarchy -check -top full_adder
-synth -top full_adder
-check -assert
-tee -o ./build/run_d1sh2rn7/report.txt stat
-write_verilog -noattr ./build/run_d1sh2rn7/netlist.v
