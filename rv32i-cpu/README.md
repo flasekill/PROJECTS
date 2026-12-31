@@ -1,213 +1,147 @@
-# RV32I CPU (Single-Cycle & 5-Stage Pipelined)
+# RV32I RISC-V Processor: Single-Cycle and 5-Stage Pipelined
 
-Synthesizable SystemVerilog implementation of the **RISC-V RV32I Base Integer Instruction Set** (40 instructions), sharing a single modular datapath and control package across **two top-level cores**:
+**Author:** Aditya Harsh Pathak, M.Tech (Microelectronics & VLSI), IIITDM Kancheepuram
 
-1. **`rv32i_single_cycle_top`** — Single-cycle RV32I processor
-2. **`rv32i_pipe_top`** — 5-stage pipelined RV32I processor (`IF` → `ID` → `EX` → `MEM` → `WB`) with full data forwarding, register-file write-back bypass, load-use hazard stalling, and EX-stage branch/jump flushing
+Two RV32I cores in SystemVerilog built from shared modules, verified with self-checking testbenches and synthesized to SkyWater SKY130 standard cells.
+
+---
+
+## Results
+
+Pre-layout, `sky130_fd_sc_hd`, typical corner.
+
+| | Single-cycle | 5-stage pipeline |
+|---|---|---|
+| Critical path delay | 9.20 ns | 8.73 ns |
+| Maximum frequency | about 109 MHz | about 115 MHz |
+| Area | 65,613 µm² | 81,847 µm² |
+| Cells | 5,724 | 8,006 |
+| Slack at 10 ns | +0.80 ns | +1.27 ns |
 
 ---
 
 ## Features
 
-- **Full RV32I Base ISA** (`OP_LUI`, `OP_AUIPC`, `OP_JAL`, `OP_JALR`, `OP_BRANCH`, `OP_LOAD`, `OP_STORE`, `OP_IMM`, `OP_REG`, `OP_MISC_MEM`, `OP_SYSTEM`):
-  - **Arithmetic & Logic (R-Type / I-Type):** `ADD`, `SUB`, `SLL`, `SLT`, `SLTU`, `XOR`, `SRL`, `SRA`, `OR`, `AND`, `ADDI`, `SLTI`, `SLTIU`, `XORI`, `ORI`, `ANDI`, `SLLI`, `SRLI`, `SRAI`
-  - **Upper Immediates:** `LUI`, `AUIPC`
-  - **Branches:** `BEQ`, `BNE`, `BLT`, `BGE`, `BLTU`, `BGEU`
-  - **Jumps:** `JAL`, `JALR` (target LSB cleared per spec)
-  - **Loads:** `LB`, `LH`, `LW`, `LBU`, `LHU` (with sign/zero extension)
-  - **Stores:** `SB`, `SH`, `SW` (with byte-lane strobes `dmem_wstrb`)
-  - **Memory Ordering & System:** `FENCE` (treated as NOP), `ECALL`, `EBREAK` (status outputs / simulation halt hooks)
-  - **Error Detection:** Flags `illegal_inst` for reserved/unsupported encodings (including M-extension `funct7 = 7'b000_0001`) and `misaligned` for unaligned halfword/word accesses (suppressing `dmem_re`, `dmem_we`, and load write-back).
-- **Pipeline Hazard Handling (`rv32i_pipe_top`):**
-  - `EX/MEM` → `EX` and `MEM/WB` → `EX` operand forwarding (`EX/MEM` takes priority; `x0` is never forwarded).
-  - Return-address forwarding for `JAL`/`JALR` (`ex_mem_q.pc_plus4` selected whenever `ex_mem_q.wb_sel == WB_PC4`).
-  - Parameterized register file write-back bypass (`WB_BYPASS = 1'b1` in pipeline, `1'b0` in single-cycle).
-  - Single-cycle load-use stall (`stall_if`, `stall_id`, `flush_id_ex`) gated by `uses_rs1`/`uses_rs2` to avoid false stalls on `LUI`, `AUIPC`, `JAL`, and I-type immediates.
-  - Branch/jump resolution in `EX` with 2-cycle flush (`flush_if_id`, `flush_id_ex`); redirects take priority over load-use stalls.
-  - `retired` output pin pulses high when a valid instruction reaches `WB`.
-- **Synthesis & Timing-Oriented Design:**
-  - `ALU_PASS_B` keeps both ALU operand muxes strictly 2:1 (`op_a_sel_e`, `op_b_sel_e`) and bypasses the adder carry chain on `LUI`.
-  - Control enum encodings mirror instruction bitfields (`alu_op_e` ↔ `{funct7[5], funct3}`, `mem_size_e` ↔ `funct3[1:0]`, `mem_unsigned` ↔ `funct3[2]`) to minimize decoder logic.
-  - Shared 33-bit adder/subtractor for `ADD`, `SUB`, `SLT`, and `SLTU` in the ALU; single comparator with MSB XOR key for signed/unsigned branches.
-  - Reset/flush clears only valid and control fields (`CTRL_NOP`, `reg_we`, `mem_re`, `mem_we`), leaving wide data registers reset-free to reduce fanout and area.
+- RV32I base integer instructions: arithmetic, logic, shifts, compares, `LUI`, `AUIPC`, all loads and stores, all branches, `JAL`, `JALR`
+- `FENCE` runs as a no-op; `ECALL`, `EBREAK` and illegal instructions raise flags
+- Misaligned loads and stores are detected and have no side effects
+- Separate instruction and data memory ports (Harvard style)
+- Synchronous, active-low reset; the program starts at address `0x00000000`
 
 ---
 
-## Architecture Overview
+## Pipeline
 
-### 5-Stage Pipeline (`rv32i_pipe_top`)
-
-```text
-  ┌─────┐    ┌───────┐    ┌────────┐    ┌───────┐    ┌─────┐
-  │ IF  │───▶│  ID   │───▶│   EX   │───▶│  MEM  │───▶│ WB  │
-  │ PC  │    │ Dec   │    │  ALU   │    │  LSU  │    │ Mux │
-  │ IMEM│    │ ImmGen│    │ Branch │    │ DMEM  │    │     │
-  │     │    │RegFile│◀───┼────────┼────┼───────┼────┘     │ (WB_BYPASS = 1)
-  └─────┘    └───────┘    └────────┘    └───────┘
-     ▲           ▲         ▲   ▲   │
-     │ stall_if  │stall_id │   │   └─ ex_pc_redirect / flush_if_id / flush_id_ex
-     └───────────┴─────────┴───┴───── rv32i_hazard_unit (FWD_EX_MEM, FWD_MEM_WB)
+```mermaid
+flowchart LR
+    IF["IF<br/>PC, fetch"] --> ID["ID<br/>decode, registers"]
+    ID --> EX["EX<br/>ALU, branch"]
+    EX --> MEM["MEM<br/>load/store"]
+    MEM --> WB["WB<br/>write back"]
+    MEM -. forward .-> EX
+    WB -. forward .-> EX
+    EX -. redirect and flush .-> IF
 ```
 
-### Module Summary
-
-| File | Description |
-| :--- | :--- |
-| `rtl/rv32i_pkg.sv` | Shared parameters (`XLEN=32`, `REG_COUNT=32`, `RESET_PC`), opcodes, `funct3`/`funct7` constants, control enums, `ctrl_t`, `CTRL_NOP`, and pipeline stage structs (`if_id_t`, `id_ex_t`, `ex_mem_t`, `mem_wb_t`). **Must be compiled first.** |
-| `rtl/rv32i_decoder.sv` | Combinational RV32I instruction decoder producing `ctrl_t`, including `uses_rs1`, `uses_rs2`, `is_ecall`, `is_ebreak`, and `illegal`. |
-| `rtl/rv32i_imm_gen.sv` | Immediate generator for `I`, `S`, `B`, `U`, and `J` instruction formats with sign/zero extension. |
-| `rtl/rv32i_regfile.sv` | 32 × 32-bit register file (`x0` hardwired to `0`, synchronous write, combinational dual read) with parameter `WB_BYPASS`. |
-| `rtl/rv32i_alu.sv` | Combinational ALU (`a`, `b`, `alu_op`, `result`) with unified adder/subtractor for `ADD`/`SUB`/`SLT`/`SLTU`, logic ops, shifts, and `ALU_PASS_B`. |
-| `rtl/rv32i_branch_unit.sv` | Evaluates `BEQ`–`BGEU` using a shared signed/unsigned comparator, generates `pc_redirect` for taken branches/`JAL`/`JALR`, and clears target LSB on `JALR`. |
-| `rtl/rv32i_lsu.sv` | Word-aligns `dmem_addr`, checks alignment, generates byte-lane `dmem_wstrb`/`dmem_wdata` for stores, and aligns/extends `load_data` for loads. |
-| `rtl/rv32i_hazard_unit.sv` | Combinational forwarding (`EX/MEM` > `MEM/WB`), load-use stall detection, and EX-stage branch/jump flush control. |
-| `rtl/rv32i_single_cycle_top.sv` | Single-cycle core top level (`WB_BYPASS = 0`). |
-| `rtl/rv32i_pipe_top.sv` | 5-stage pipelined core top level (`WB_BYPASS = 1`) with `IF/ID`, `ID/EX`, `EX/MEM`, `MEM/WB` registers and `retired` output. |
-
-### Top-Level Memory Interface
-
-Both cores expose a simple separate instruction/data memory interface (no internal memories):
-
-- **Instruction Memory:** `imem_addr[31:0]` (output), `imem_rdata[31:0]` (input)
-- **Data Memory:** `dmem_addr[31:0]` (word-aligned output), `dmem_re`, `dmem_we`, `dmem_wstrb[3:0]`, `dmem_wdata[31:0]` (outputs), `dmem_rdata[31:0]` (input)
-- **Status / Trap Signals:** `ecall`, `ebreak`, `illegal_inst`, `misaligned` (plus `retired` on `rv32i_pipe_top`)
-
-> **Timing note:** In `rv32i_pipe_top`, `dmem_addr`, `dmem_re`, `dmem_we`, `dmem_wstrb`, and `dmem_wdata` are driven from `ex_mem_q` (MEM stage), and `dmem_rdata` is expected combinational/same-cycle for capture into `mem_wb_q`.
+| Hazard | Handling | Cost |
+|---|---|---|
+| Result needed by a following instruction | Forwarding from EX/MEM and MEM/WB | None |
+| Register read while it is being written | Register file write-back bypass | None |
+| Load followed by a use of its result | Stall and insert a bubble | 1 cycle |
+| Taken branch or jump | Predict not taken, flush IF/ID and ID/EX | 2 cycles |
 
 ---
 
-## Repository Structure
+## Modules
 
-```text
-rv32i-cpu/
-├── rtl/                                     # Active synthesizable SystemVerilog RTL
-│   ├── rv32i_pkg.sv
-│   ├── rv32i_alu.sv
-│   ├── rv32i_branch_unit.sv
-│   ├── rv32i_decoder.sv
-│   ├── rv32i_hazard_unit.sv
-│   ├── rv32i_imm_gen.sv
-│   ├── rv32i_lsu.sv
-│   ├── rv32i_regfile.sv
-│   ├── rv32i_single_cycle_top.sv
-│   └── rv32i_pipe_top.sv
-├── tb/                                      # Self-checking SystemVerilog testbenches
-│   ├── rv32i_branch_unit_tb_selfcheck.sv
-│   ├── rv32i_decoder_tb_selfcheck.sv        # Exhaustive: 131,072 opcode/funct3/funct7 combos
-│   ├── rv32i_hazard_unit_tb_selfcheck.sv    # 100,000 randomized hazard/forwarding vectors
-│   ├── rv32i_imm_gen_tb_selfcheck.sv
-│   ├── rv32i_lsu_tb_selfcheck.sv
-│   ├── rv32i_regfile_tb_selfcheck.sv        # WB_BYPASS = 0
-│   ├── rv32i_regfile_bypass_tb_selfcheck.sv # WB_BYPASS = 1 (--no-gls)
-│   ├── rv32i_single_cycle_top_tb_selfcheck.sv # Corner cases + 20,000 random instructions
-│   └── run_commands.txt                     # Helper commands for external flow runner
-├── docs/
-│   ├── package_instructions.md              # Synthesis, STA, and simulator notes
-│   ├── riscv-unprivileged.pdf               # RISC-V Unprivileged ISA specification
-│   ├── rv32i_instructions.txt               # Quick reference for all 40 RV32I instructions
-│   └── whats_in_alu.txt                     # Walkthrough notes for rv32i_alu.sv
-├── schematics/
-│   ├── alu_schematic.pdf / .sch
-│   └── single_cycle_schematic.pdf
-├── rtl_ignore/                              # Archived/older RTL drafts (do not compile)
-├── important.txt                            # Project notes
-└── README.md
-```
-
-> **Note:** Ignore `rtl_ignore/` when compiling or synthesizing — only compile files under `rtl/`.
+| File | Function |
+|---|---|
+| `rv32i_pkg.sv` | Shared constants, enums, control bundle and pipeline register types |
+| `rv32i_decoder.sv` | Instruction to control signals, illegal instruction detection |
+| `rv32i_imm_gen.sv` | I, S, B, U and J immediate generation |
+| `rv32i_regfile.sv` | 32 × 32 registers, two read ports, one write port, `x0` always zero |
+| `rv32i_alu.sv` | Arithmetic, logic, shifts and compares with a shared adder |
+| `rv32i_branch_unit.sv` | Branch comparison and next-PC target |
+| `rv32i_lsu.sv` | Byte lanes, write strobes, load sign extension, alignment check |
+| `rv32i_hazard_unit.sv` | Forwarding, stall and flush control (pipeline only) |
+| `rv32i_single_cycle_top.sv` | Single-cycle core |
+| `rv32i_pipe_top.sv` | 5-stage pipelined core |
 
 ---
 
-## Verification & Simulation
+## Interface
 
-### Simulator Compatibility
+| Signal | Direction | Meaning |
+|---|---|---|
+| `clk`, `rst_n` | in | Clock and reset |
+| `imem_addr` / `imem_rdata` | out / in | Instruction fetch |
+| `dmem_addr`, `dmem_re`, `dmem_we` | out | Data address and access type |
+| `dmem_wstrb`, `dmem_wdata` | out | Byte strobes and store data |
+| `dmem_rdata` | in | Load data |
+| `ecall`, `ebreak`, `illegal_inst`, `misaligned` | out | Status flags |
+| `retired` | out | An instruction completed (pipeline only) |
 
-`rv32i_pkg.sv` uses `struct packed` and named assignment patterns (`'{...}`). Use **Vivado (`xsim` / `synth_design`)** or **Verilator 5.x**. Older Icarus Verilog builds have incomplete support for packed structs inside packages.
-
-### Testbench Coverage
-
-| Testbench | Target | Scope |
-| :--- | :--- | :--- |
-| `tb/rv32i_decoder_tb_selfcheck.sv` | `rv32i_decoder` | All `opcode`/`funct3`/`funct7` combinations (131,072 vectors); port-only / gate-level safe |
-| `tb/rv32i_hazard_unit_tb_selfcheck.sv` | `rv32i_hazard_unit` | 100,000 randomized forwarding, load-use stall, and flush vectors; gate-level safe |
-| `tb/rv32i_branch_unit_tb_selfcheck.sv` | `rv32i_branch_unit` | Corner values across all branch/jump ops and `JALR` LSB clearing; gate-level safe |
-| `tb/rv32i_imm_gen_tb_selfcheck.sv` | `rv32i_imm_gen` | All immediate formats (`I`, `S`, `B`, `U`, `J`, `NONE`); gate-level safe |
-| `tb/rv32i_lsu_tb_selfcheck.sv` | `rv32i_lsu` | Byte/half/word alignment, strobes, sign/zero extension, misalignment; gate-level safe |
-| `tb/rv32i_regfile_tb_selfcheck.sv` | `rv32i_regfile` | Default mode (`WB_BYPASS = 0`), `x0` hardwiring, reset; gate-level safe |
-| `tb/rv32i_regfile_bypass_tb_selfcheck.sv` | `rv32i_regfile` | Pipeline mode (`WB_BYPASS = 1`); overrides parameter (run with `--no-gls`) |
-| `tb/rv32i_single_cycle_top_tb_selfcheck.sv` | `rv32i_single_cycle_top` | Full RV32I boundary suite + 20,000 randomized instructions against reference model |
-
-### Running with Verilator 5.x
-
-Compile `rtl/rv32i_pkg.sv` **first**. Example for the single-cycle top:
-
-```bash
-verilator --binary --timing -j 0 \
-  rtl/rv32i_pkg.sv \
-  rtl/rv32i_decoder.sv \
-  rtl/rv32i_imm_gen.sv \
-  rtl/rv32i_regfile.sv \
-  rtl/rv32i_alu.sv \
-  rtl/rv32i_branch_unit.sv \
-  rtl/rv32i_lsu.sv \
-  rtl/rv32i_single_cycle_top.sv \
-  tb/rv32i_single_cycle_top_tb_selfcheck.sv \
-  --top-module tb_rv32i_single_cycle_top \
-  -o sim_sc && ./obj_dir/sim_sc
-```
-
-Example for a standalone unit testbench (e.g., `rv32i_hazard_unit`):
-
-```bash
-verilator --binary --timing -j 0 \
-  rtl/rv32i_pkg.sv \
-  rtl/rv32i_hazard_unit.sv \
-  tb/rv32i_hazard_unit_tb_selfcheck.sv \
-  --top-module tb_rv32i_hazard_unit \
-  -o sim_hazard && ./obj_dir/sim_hazard
-```
-
-To lint `rv32i_pipe_top`:
-
-```bash
-verilator --lint-only -Wall \
-  rtl/rv32i_pkg.sv \
-  rtl/rv32i_decoder.sv \
-  rtl/rv32i_imm_gen.sv \
-  rtl/rv32i_regfile.sv \
-  rtl/rv32i_alu.sv \
-  rtl/rv32i_branch_unit.sv \
-  rtl/rv32i_lsu.sv \
-  rtl/rv32i_hazard_unit.sv \
-  rtl/rv32i_pipe_top.sv \
-  --top-module rv32i_pipe_top
-```
-
-### Running with Vivado (`xsim`)
-
-Add all files in `rtl/` (with `rv32i_pkg.sv` compiled first) and the desired testbench from `tb/` as simulation sources, set the testbench module as the simulation top, and run Behavioral Simulation.
-
-### Running with `everything.py`
-
-See [`tb/run_commands.txt`](tb/run_commands.txt) for pre-written commands targeting the companion RTL flow runner (`everything.py`).
+Both memories must return read data in the same cycle.
 
 ---
 
-## Documentation & Schematics
+## Verification
 
-- [`docs/package_instructions.md`](docs/package_instructions.md) — Key synthesis, STA, forwarding, and simulator notes
-- [`docs/rv32i_instructions.txt`](docs/rv32i_instructions.txt) — Complete reference for all 40 RV32I base instructions
-- [`docs/whats_in_alu.txt`](docs/whats_in_alu.txt) — Detailed notes on ALU design *(note: active RTL uses port names `a`/`b`)*
-- [`docs/riscv-unprivileged.pdf`](docs/riscv-unprivileged.pdf) — Official RISC-V Unprivileged ISA Specification
-- `schematics/alu_schematic.pdf` & `schematics/single_cycle_schematic.pdf` — Generated RTL schematics
+| | Single-cycle | Pipeline |
+|---|---|---|
+| Method | Directed tests and 20,000 random instructions | Cycle-accurate reference model in the testbench |
+| Coverage | Register contents and data bus | 102 programs, 23,639 instructions, including stalls, flushes, misaligned and illegal cases |
+| RTL simulation | Passed | Passed |
+| Gate-level simulation | Not run (testbench reads internal registers) | Passed on the netlist produced before buffering was added |
 
 ---
 
-## Current Status & Next Steps
+## Synthesis notes
 
-- [x] Complete RV32I single-cycle core (`rv32i_single_cycle_top`) + self-checking randomized testbench
-- [x] 5-stage pipelined core (`rv32i_pipe_top`) with forwarding, write-back bypass, load-use stalling, and branch/jump flush
-- [x] Gate-level-safe unit testbenches for decoder, hazard unit, branch unit, imm gen, LSU, and register file
-- [ ] Dedicated self-checking testbench for `rv32i_alu`
-- [ ] Dedicated self-checking pipeline testbench (hazards, load-use stalls, `JAL`/`JALR` forwarding, branch flushes, and full RV32I program execution) for `rv32i_pipe_top`
-- [ ] Optional: CSR / trap handling or RV32M extension
+The first synthesis results missed timing badly because a few small gates were driving very large loads. Adding fanout buffering and gate sizing to the ABC step fixed it.
+
+| | Delay before | Delay after | Area change |
+|---|---|---|---|
+| Single-cycle | 16.98 ns | 9.20 ns (−46%) | +7% |
+| Pipeline | 19.96 ns | 8.73 ns (−56%) | +7% |
+
+**Trade-off:** the pipeline's clock is only about 5% faster. With a CPI of about 1.15 on the random test programs, it is not faster per instruction in this timing model. The model excludes memory access time, which would penalize the single-cycle core more, because it must fetch and access data in one clock.
+
+---
+
+## How to run
+
+The commands use the [RTL flow](#requirements) script `everything.py`. Run them from the folder that contains it. The single-cycle files are in `riscv/`, and the pipeline files are in `riscv_pipe/`.
+
+```powershell
+# Single-cycle
+py everything.py `
+  -d riscv/rtl/rv32i_pkg.sv riscv/rtl/rv32i_alu.sv riscv/rtl/rv32i_branch_unit.sv riscv/rtl/rv32i_decoder.sv riscv/rtl/rv32i_imm_gen.sv riscv/rtl/rv32i_lsu.sv riscv/rtl/rv32i_regfile.sv riscv/rtl/rv32i_single_cycle_top.sv `
+  -t riscv/tb/rv32i_single_cycle_top_tb_selfcheck.sv `
+  --top rv32i_single_cycle_top `
+  --no-gls
+
+# 5-stage pipeline
+py everything.py `
+  -d riscv_pipe/rtl/rv32i_pkg.sv riscv_pipe/rtl/rv32i_alu.sv riscv_pipe/rtl/rv32i_branch_unit.sv riscv_pipe/rtl/rv32i_decoder.sv riscv_pipe/rtl/rv32i_hazard_unit.sv riscv_pipe/rtl/rv32i_imm_gen.sv riscv_pipe/rtl/rv32i_lsu.sv riscv_pipe/rtl/rv32i_regfile.sv riscv_pipe/rtl/rv32i_pipe_top.sv `
+  -t riscv_pipe/tb/rv32i_pipe_top_tb_selfcheck.sv `
+  --top rv32i_pipe_top
+```
+
+## Requirements
+
+- Python 3.10 or newer
+- OSS CAD Suite with Yosys 0.67 or newer
+- Verilator 5.0 or newer and OpenSTA (inside WSL on Windows)
+- SKY130 Liberty file in `SKY130_lib/lib/`
+
+---
+
+## Limitations and future work
+
+- No CSRs, interrupts, exceptions or traps
+- Misaligned branch and jump targets are not detected
+- No M or C extensions, caches or memory handshake
+- Timing is pre-layout, with no wire delay or hold check
+
+Planned: official `riscv-tests` and compiled C programs, gate-level simulation of the latest netlist, branch prediction and better stage balancing.
